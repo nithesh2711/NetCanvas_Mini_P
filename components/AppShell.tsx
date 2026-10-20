@@ -17,14 +17,14 @@ function Brand() {
     >
       <Image
         src="/netcanvas-logo.jpeg"
-        alt="Netcanvas logo"
+        alt="NetCanvas logo"
         width={44}
         height={44}
         className="rounded-xl object-contain"
       />
 
       <span className="text-lg font-bold tracking-tight nc-text">
-        Net<span className="nc-accent-text">canvas</span>
+        Net<span className="nc-accent-text">Canvas</span>
       </span>
     </Link>
   );
@@ -150,7 +150,7 @@ export default function AppShell({
             </button>
 
             <span className="nc-text text-sm font-semibold lg:hidden">
-              Netcanvas
+              NetCanvas
             </span>
 
             <span className="nc-muted hidden text-sm lg:block">
