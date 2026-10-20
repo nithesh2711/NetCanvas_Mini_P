@@ -34,7 +34,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   const items = [
-    { name: "Dashboard", href: "/", icon: "dashboard" as const },
+    { name: "Home", href: "/", icon: "dashboard" as const },
     ...modules.map((m) => ({
       name: m.name,
       href: m.href,
@@ -115,9 +115,8 @@ export default function AppShell({
 
       {/* Mobile navigation drawer */}
       <aside
-        className={`nc-surface nc-border fixed inset-y-0 left-0 z-50 flex w-72 flex-col gap-6 border-r p-4 transition-transform duration-200 lg:hidden ${
-          open ? "translate-x-0" : "invisible -translate-x-full"
-        }`}
+        className={`nc-surface nc-border fixed inset-y-0 left-0 z-50 flex w-72 flex-col gap-6 border-r p-4 transition-transform duration-200 lg:hidden ${open ? "translate-x-0" : "invisible -translate-x-full"
+          }`}
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between px-1 pt-1">
@@ -154,7 +153,7 @@ export default function AppShell({
             </span>
 
             <span className="nc-muted hidden text-sm lg:block">
-              Learn networking by building and breaking things.
+              Learn networking by building and breaking things
             </span>
           </div>
 

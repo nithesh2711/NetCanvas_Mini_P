@@ -3,9 +3,9 @@ import "./globals.css";
 import AppShell from "../components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Netcanvas | Interactive Networking Lab",
+  title: "NetCanvas | Interactive Networking Lab",
   description:
-    "An interactive computer networking lab for students: packet simulation, subnetting, routing, topologies, the OSI model, and quizzes.",
+    "An interactive computer networking lab for students: packet simulation, subnetting, routing, topologies, the OSI model, and quizzes. Learn networking by building and breaking things.",
 };
 
 const themeInitScript = `
@@ -26,6 +26,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

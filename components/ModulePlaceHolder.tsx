@@ -10,7 +10,7 @@ export default function ModulePlaceholder({ href }: { href: string }) {
     <div className="flex flex-col gap-6">
       <div>
         <Link href="/" className="nc-muted text-sm hover:underline">
-          ← Back to dashboard
+          ← Back to Home
         </Link>
         <h1 className="nc-text mt-3 text-3xl font-bold tracking-tight">
           {mod.name}
