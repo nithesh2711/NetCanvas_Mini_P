@@ -16,11 +16,20 @@ function Brand() {
       className="flex items-center gap-2.5 nc-focus rounded-lg"
     >
       <Image
-        src="/netcanvas-logo.jpeg"
+        src="/netcanvas-light.jpg"
         alt="NetCanvas logo"
-        width={44}
+        width={66}
         height={44}
-        className="rounded-xl object-contain"
+        priority
+        className="nc-show-light h-11 w-auto rounded-lg object-contain"
+      />
+      <Image
+        src="/netcanvas-dark.jpg"
+        alt="NetCanvas logo"
+        width={66}
+        height={44}
+        priority
+        className="nc-show-dark h-11 w-auto rounded-lg object-contain"
       />
 
       <span className="text-lg font-bold tracking-tight nc-text">
