@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AppShell from "../components/AppShell";
+import LoadingScreen from "../components/LoadingScreen";
 
 export const metadata: Metadata = {
   title: "NetCanvas | Interactive Networking Lab",
   description:
     "An interactive computer networking lab for students: packet simulation, subnetting, routing, topologies, the OSI model, and quizzes. Learn networking by building and breaking things.",
+  icons: {
+    icon: "/netcanvas-logo.png",
+  },
 };
 
 const themeInitScript = `
@@ -37,6 +41,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppShell>{children}</AppShell>
+        <LoadingScreen />
       </body>
     </html>
   );
