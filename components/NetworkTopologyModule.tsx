@@ -13,6 +13,7 @@ import {
   topologies,
   type TopologyId,
 } from "@/lib/topologies";
+import { INTERACTIVE_PATH } from "@/lib/simulator/routes";
 import "./topology.css";
 
 interface Props {
@@ -48,7 +49,12 @@ export default function NetworkTopologyModule({ initialTopology = DEFAULT_TOPOLO
         <Link href="/" className="nc-muted text-sm hover:underline mb-3 inline-block">
           ← Back to Home
         </Link>
-        <h1>Network topologies</h1>
+        <div className="tp-heading-row">
+          <h1>Network topologies</h1>
+          <Link href={INTERACTIVE_PATH} className="nc-btn tp-interactive-btn">
+            Interactive Model
+          </Link>
+        </div>
         <p>
           A network topology is the layout of a network: which devices exist and how they are
           connected. It can describe the physical cabling or the logical path data follows.

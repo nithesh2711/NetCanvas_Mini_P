@@ -177,72 +177,68 @@ export default function InteractiveSimulator() {
         </p>
       </header>
 
-      <div className="sim-layout">
-        {/* left: palette + guide */}
-        <aside className="sim-left">
-          <section className="nc-card sim-card sim-palette-card">
-            <h2>Devices</h2>
-            <DevicePalette armed={armed} hinted={hintedTypes} onArm={arm} />
-          </section>
-          <details className="nc-card sim-card sim-collapse sim-guide-card" open>
-            <summary><h2>Guided Topology</h2></summary>
-            <GuidePanel
-              guide={guide}
-              statuses={statuses}
-              activeIndex={activeStep}
-              showHint={showHint}
-              onChoose={(id) => { setGuideId(id); setManualStep(null); setShowHint(false); }}
-              onGo={(i) => { if (guide) setManualStep(Math.max(0, Math.min(guide.steps.length - 1, i))); setShowHint(false); }}
-              onToggleHint={() => setShowHint((v) => !v)}
-              onExit={() => { setGuideId(null); setManualStep(null); setShowHint(false); }}
-            />
-          </details>
-        </aside>
+      <main className="sim-layout">
+        <section className="nc-card sim-card sim-palette-card">
+          <h2>Devices</h2>
+          <DevicePalette armed={armed} hinted={hintedTypes} onArm={arm} />
+        </section>
 
-        {/* centre: tools, workspace, summary, simulation controls */}
-        <main className="sim-main">
-          <div className="sim-tools" role="toolbar" aria-label="Workspace tools">
-            <button type="button" className="nc-btn-outline" aria-pressed={tool === "select"} onClick={() => chooseTool("select")}>Select</button>
-            <button type="button" className={`nc-btn-outline${hl?.connect ? " is-hinted" : ""}`} aria-pressed={tool === "connect"} onClick={() => chooseTool("connect")}>Connect</button>
-            <button type="button" className="nc-btn-outline" onClick={deleteSelected} disabled={!selection}>Delete selected</button>
-            <button type="button" className="nc-btn-outline" onClick={() => setZoom((z) => Math.max(ZOOM_MIN, +(z - 0.25).toFixed(2)))} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out">−</button>
-            <button type="button" className="nc-btn-outline" onClick={() => setZoom((z) => Math.min(ZOOM_MAX, +(z + 0.25).toFixed(2)))} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in">+</button>
-            <button type="button" className="nc-btn-outline" onClick={() => setZoom(1)} disabled={zoom === 1} title="Show the whole workspace">Fit</button>
-            <button type="button" className="nc-btn-outline" onClick={loadExample}>Load example</button>
-            <button type="button" className="nc-btn-outline" onClick={clearWorkspace} disabled={devices.length === 0}>Clear Workspace</button>
+        <div className="sim-layout-row sim-layout-row-2">
+          <div className="sim-layout-row-2-left">
+            <div className="sim-tools" role="toolbar" aria-label="Workspace tools">
+              <button type="button" className="nc-btn-outline" aria-pressed={tool === "select"} onClick={() => chooseTool("select")}>Select</button>
+              <button type="button" className={`nc-btn-outline${hl?.connect ? " is-hinted" : ""}`} aria-pressed={tool === "connect"} onClick={() => chooseTool("connect")}>Connect</button>
+              <button type="button" className="nc-btn-outline" onClick={deleteSelected} disabled={!selection}>Delete selected</button>
+              <button type="button" className="nc-btn-outline" onClick={() => setZoom((z) => Math.max(ZOOM_MIN, +(z - 0.25).toFixed(2)))} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out">−</button>
+              <button type="button" className="nc-btn-outline" onClick={() => setZoom((z) => Math.min(ZOOM_MAX, +(z + 0.25).toFixed(2)))} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in">+</button>
+              <button type="button" className="nc-btn-outline" onClick={() => setZoom(1)} disabled={zoom === 1} title="Show the whole workspace">Fit</button>
+              <button type="button" className="nc-btn-outline" onClick={loadExample}>Load example</button>
+              <button type="button" className="nc-btn-outline" onClick={clearWorkspace} disabled={devices.length === 0}>Clear Workspace</button>
+            </div>
+            <p className="sim-notice" aria-live="polite">{notice || "Pick a device from the palette to begin."}</p>
           </div>
-          <p className="sim-notice" aria-live="polite">{notice || "Pick a device from the palette to begin."}</p>
 
-          <Workspace
-            devices={devices}
-            links={links}
-            selection={selection}
-            tool={tool}
-            armedType={armed}
-            connectFrom={connectFrom}
-            highlightType={highlightType}
-            zoom={zoom}
-            packets={sim.packets}
-            activeLinkIds={sim.activeLinkIds}
-            trailLinkIds={sim.trailIds}
-            showTrail={showTrail}
-            currentId={sim.currentId}
-            onPlace={place}
-            onMove={(id, x, y) => dispatch({ type: "move", id, x, y })}
-            onActivateDevice={activateDevice}
-            onSelectLink={(id) => setSelection({ kind: "link", id })}
-            onBackgroundClick={backgroundClick}
-            onDeleteDevice={deleteDevice}
-            legend={<SelectionLegend device={selDevice} link={legendLink} />}
-            footer={<TopologyStatusBar result={topo} />}
-          />
+          {showInfo && (
+            <details className="nc-card sim-card sim-collapse" open>
+              <summary><h2>Selected item</h2></summary>
+              <DetailsPanel
+                devices={devices}
+                links={links}
+                selection={selection}
+                degree={net.deg}
+                onRename={(id, name) => { dispatch({ type: "rename", id, name }); say(`Renamed to ${name.trim()}.`); }}
+                onDeleteDevice={deleteDevice}
+                onDeleteLink={deleteLink}
+              />
+            </details>
+          )}
+        </div>
 
-          <DeviceSummary
-            devices={devices}
-            highlight={highlightType}
-            onToggle={(t) => setHighlightType((cur) => (cur === t ? null : t))}
-          />
+        <Workspace
+          devices={devices}
+          links={links}
+          selection={selection}
+          tool={tool}
+          armedType={armed}
+          connectFrom={connectFrom}
+          highlightType={highlightType}
+          zoom={zoom}
+          packets={sim.packets}
+          activeLinkIds={sim.activeLinkIds}
+          trailLinkIds={sim.trailIds}
+          showTrail={showTrail}
+          currentId={sim.currentId}
+          onPlace={place}
+          onMove={(id, x, y) => dispatch({ type: "move", id, x, y })}
+          onActivateDevice={activateDevice}
+          onSelectLink={(id) => setSelection({ kind: "link", id })}
+          onBackgroundClick={backgroundClick}
+          onDeleteDevice={deleteDevice}
+          legend={<SelectionLegend device={selDevice} link={legendLink} />}
+          footer={<TopologyStatusBar result={topo} />}
+        />
 
+        <div className="sim-controls-row">
           <SimulationControls
             status={sim.status}
             hasPacket={sim.hasPacket}
@@ -270,26 +266,37 @@ export default function InteractiveSimulator() {
             onToggleTrail={() => setShowTrail((v) => !v)}
             canReset={sim.events.length > 0 || sim.stats.delivered + sim.stats.failed > 0 || sim.status !== "ready" || sim.hasPacket}
           />
-        </main>
+        </div>
 
-        {/* right: details, status, log */}
-        <aside className="sim-right">
-          {showInfo && (
-            <details className="nc-card sim-card sim-collapse" open>
-              <summary><h2>Selected item</h2></summary>
-              <DetailsPanel
-                devices={devices}
-                links={links}
-                selection={selection}
-                degree={net.deg}
-                onRename={(id, name) => { dispatch({ type: "rename", id, name }); say(`Renamed to ${name.trim()}.`); }}
-                onDeleteDevice={deleteDevice}
-                onDeleteLink={deleteLink}
-              />
-            </details>
-          )}
+        <div className="sim-layout-row sim-layout-row-5">
+          <details className="nc-card sim-card sim-collapse sim-guide-card" open>
+            <summary><h2>Guided Topology</h2></summary>
+            <GuidePanel
+              guide={guide}
+              statuses={statuses}
+              activeIndex={activeStep}
+              showHint={showHint}
+              onChoose={(id) => { setGuideId(id); setManualStep(null); setShowHint(false); }}
+              onGo={(i) => { if (guide) setManualStep(Math.max(0, Math.min(guide.steps.length - 1, i))); setShowHint(false); }}
+              onToggleHint={() => setShowHint((v) => !v)}
+              onExit={() => { setGuideId(null); setManualStep(null); setShowHint(false); }}
+            />
+          </details>
+          <DeviceSummary
+            devices={devices}
+            highlight={highlightType}
+            onToggle={(t) => setHighlightType((cur) => (cur === t ? null : t))}
+          />
+        </div>
+
+        <div className="sim-layout-row sim-layout-row-6">
           <details className="nc-card sim-card sim-collapse" open>
-            <summary><h2>Packet status</h2></summary>
+            <summary>
+              <div style={{ display: "flex", alignItems: "center", width: "100%", justifyContent: "space-between" }}>
+                <h2>Packet status</h2>
+                <button type="button" className="nc-btn-outline sim-clear-btn" onClick={(e) => { e.preventDefault(); sim.clearLog(); }}>Clear</button>
+              </div>
+            </summary>
             <dl className="sim-stats">
               <div><dt>Status</dt><dd className={`sim-status sim-status-${sim.status}`}>{sim.status[0].toUpperCase() + sim.status.slice(1)}</dd></div>
               <div><dt>Source</dt><dd>{net.byId.get(sim.srcId)?.name ?? "—"}</dd></div>
@@ -300,14 +307,20 @@ export default function InteractiveSimulator() {
               <div><dt>Failed</dt><dd>{sim.stats.failed}</dd></div>
             </dl>
           </details>
+
           {showLog && (
             <details className="nc-card sim-card sim-collapse" open>
-              <summary><h2>Event log</h2></summary>
+              <summary>
+                <div style={{ display: "flex", alignItems: "center", width: "100%", justifyContent: "space-between" }}>
+                  <h2>Event log</h2>
+                  <button type="button" className="nc-btn-outline sim-clear-btn" onClick={(e) => { e.preventDefault(); sim.clearLog(); }}>Clear</button>
+                </div>
+              </summary>
               <EventLog events={sim.events} />
             </details>
           )}
-        </aside>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

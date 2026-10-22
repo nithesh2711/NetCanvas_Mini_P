@@ -264,6 +264,11 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
     publish();
   }, [publish, setStatus]);
 
+  const clearLog = useCallback(() => {
+    setEvents([]);
+    setStats({ delivered: 0, failed: 0 });
+  }, []);
+
   /** Call whenever devices/links are added or removed. */
   const networkChanged = useCallback(() => {
     if (core.current.plan) stop("The network changed, so the transmission was stopped.");
@@ -312,6 +317,6 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
     currentId: snap.currentId,
     trailIds: snap.trail,
     setSrc: setSrcPick, setDst: setDstPick, setSpeed, toggleReply,
-    send, start, pause, resume, step, stop, reset, networkChanged,
+    send, start, pause, resume, step, stop, reset, clearLog, networkChanged,
   };
 }
