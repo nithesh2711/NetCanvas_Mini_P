@@ -56,15 +56,21 @@ export interface Net {
 export const buildNet = (devices: SimDevice[], links: SimLink[]): Net => {
   const byId = new Map(devices.map((d) => [d.id, d] as const));
   const adj = new Map<string, string[]>(devices.map((d) => [d.id, []] as const));
+  const validLinks: SimLink[] = [];
+  const pairs = new Set<string>();
   for (const l of links) {
-    if (byId.has(l.a) && byId.has(l.b)) {
+    if (l.a !== l.b && byId.has(l.a) && byId.has(l.b)) {
+      const pair = l.a < l.b ? `${l.a}\0${l.b}` : `${l.b}\0${l.a}`;
+      if (pairs.has(pair)) continue;
+      pairs.add(pair);
+      validLinks.push(l);
       adj.get(l.a)!.push(l.b);
       adj.get(l.b)!.push(l.a);
     }
   }
   return {
     devices,
-    links,
+    links: validLinks,
     byId,
     adj,
     deg: (id) => adj.get(id)?.length ?? 0,

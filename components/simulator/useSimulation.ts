@@ -14,7 +14,7 @@
 // The loop uses one requestAnimationFrame at a time and is cancelled whenever the status
 // leaves "running" and when the component unmounts, so Start can never create two loops.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { planTransmission, type HopKind, type Plan } from "@/lib/simulator/engine";
+import { planTransmission, type HopKind, type Plan, type TransmissionMode } from "@/lib/simulator/engine";
 import type { SimDevice, SimLink } from "@/lib/simulator/types";
 
 export type SimStatus = "ready" | "running" | "paused" | "stopped" | "completed";
@@ -68,6 +68,7 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
   });
   const world = useRef({ devices, links });
   const eventId = useRef(0);
+  const packetId = useRef(0);
   const [, tick] = useReducer((x: number) => x + 1, 0);
 
   const [status, setStatusState] = useState<SimStatus>("ready");
@@ -78,6 +79,8 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
   const [dstPick, setDstPick] = useState("");
   const [speed, setSpeedState] = useState(1);
   const [reply, setReply] = useState(false);
+  const [transmissionMode, setTransmissionMode] = useState<TransmissionMode>("unicast");
+  const [relayEndDevices, setRelayEndDevices] = useState(false);
   const replyRef = useRef(false);
 
   useEffect(() => {
@@ -134,15 +137,24 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
         const stage = plan.stages[c.stage];
         stage.end.forEach((l, i) => log(l, stage.delivers && i === 0 ? "ok" : "info"));
         stage.hops.forEach((h) => h.kind !== "flood" && c.trail.add(h.linkId));
-        if (stage.delivers) setStats((s) => ({ ...s, delivered: s.delivered + 1 }));
+        const deliveries = stage.deliveryCount ?? (stage.delivers ? 1 : 0);
+        if (deliveries > 0) setStats((s) => ({ ...s, delivered: s.delivered + deliveries }));
         c.currentId = stage.hops[0].to;
         c.stage += 1;
         c.t = 0;
         if (c.stage >= plan.stages.length) {
+          plan.failures.forEach((failure) => log(failure, "error"));
+          if (plan.failures.length > 0)
+            setStats((s) => ({ ...s, failed: s.failed + plan.failures.length }));
           c.plan = null;
           c.stage = 0;
           c.stepOnly = false;
-          log("Transmission completed.", "ok");
+          log(
+            plan.failures.length > 0
+              ? "Transmission completed with unreachable destination branches."
+              : "Transmission completed.",
+            plan.failures.length > 0 ? "info" : "ok",
+          );
           setStatus("completed");
           publish();
           return;
@@ -168,7 +180,12 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
     const c = core.current;
     if (c.plan) return true;
     const { devices: ds, links: ls } = world.current;
-    const result = planTransmission(ds, ls, srcId, dstId, { reply: replyRef.current });
+    const result = planTransmission(ds, ls, srcId, dstId, {
+      reply: replyRef.current,
+      mode: transmissionMode,
+      relayEndDevices,
+      packetId: `packet-${++packetId.current}`,
+    });
     if (!result.ok) {
       log(result.reason, "error");
       setStats((s) => ({ ...s, failed: s.failed + 1 }));
@@ -188,7 +205,7 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
     setStatus("ready");
     publish();
     return true;
-  }, [srcId, dstId, log, publish, setStatus]);
+  }, [srcId, dstId, transmissionMode, relayEndDevices, log, publish, setStatus]);
 
   const send = useCallback(() => {
     const s = core.current.status;
@@ -289,6 +306,10 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
   const packets: PacketVisual[] = [];
   const activeLinkIds: string[] = [];
   let hopLabel = "";
+  const hopCount = snap.plan?.hopCount ?? 0;
+  const hopsCompleted = snap.plan
+    ? snap.plan.stages.slice(0, snap.stage).reduce((count, stage) => count + stage.hops.length, 0)
+    : 0;
   if (snap.plan) {
     const stage = snap.plan.stages[snap.stage];
     hopLabel = stage.label;
@@ -311,12 +332,16 @@ export function useSimulation(devices: SimDevice[], links: SimLink[]) {
   }
 
   return {
-    status, events, stats, speed, reply, srcId, dstId,
+    status, events, stats, speed, reply, transmissionMode, relayEndDevices, srcId, dstId,
     hasPacket: !!snap.plan,
+    packetId: snap.plan?.id ?? "",
+    hopCount,
+    hopsCompleted,
     packets, activeLinkIds, hopLabel,
     currentId: snap.currentId,
     trailIds: snap.trail,
     setSrc: setSrcPick, setDst: setDstPick, setSpeed, toggleReply,
+    setTransmissionMode, setRelayEndDevices,
     send, start, pause, resume, step, stop, reset, clearLog, networkChanged,
   };
 }

@@ -161,9 +161,6 @@ export default function AppShell({
               NetCanvas
             </span>
 
-            <span className="nc-muted hidden text-sm lg:block">
-              Learn networking by building and breaking things
-            </span>
           </div>
 
           <ThemeToggle />

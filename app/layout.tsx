@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AppShell from "../components/AppShell";
-import LoadingScreen from "../components/LoadingScreen";
 
 export const metadata: Metadata = {
   title: "NetCanvas | Interactive Networking Lab",
@@ -41,7 +40,6 @@ export default function RootLayout({
       </head>
       <body>
         <AppShell>{children}</AppShell>
-        <LoadingScreen />
       </body>
     </html>
   );

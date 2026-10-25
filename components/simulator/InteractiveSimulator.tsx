@@ -247,6 +247,8 @@ export default function InteractiveSimulator() {
             dstId={sim.dstId}
             speed={sim.speed}
             reply={sim.reply}
+            transmissionMode={sim.transmissionMode}
+            relayEndDevices={sim.relayEndDevices}
             showInfo={showInfo}
             showLog={showLog}
             showTrail={showTrail}
@@ -261,6 +263,8 @@ export default function InteractiveSimulator() {
             onReset={sim.reset}
             onSpeed={sim.setSpeed}
             onReply={sim.toggleReply}
+            onTransmissionMode={sim.setTransmissionMode}
+            onRelayEndDevices={sim.setRelayEndDevices}
             onToggleInfo={() => setShowInfo((v) => !v)}
             onToggleLog={() => setShowLog((v) => !v)}
             onToggleTrail={() => setShowTrail((v) => !v)}
@@ -303,6 +307,8 @@ export default function InteractiveSimulator() {
               <div><dt>Destination</dt><dd>{net.byId.get(sim.dstId)?.name ?? "—"}</dd></div>
               <div><dt>Current device</dt><dd>{(sim.currentId && net.byId.get(sim.currentId)?.name) || "—"}</dd></div>
               <div><dt>Current hop</dt><dd>{sim.hopLabel || "—"}</dd></div>
+              <div><dt>Packet ID</dt><dd>{sim.packetId || "—"}</dd></div>
+              <div><dt>Hop progress</dt><dd>{sim.hopsCompleted} / {sim.hopCount}</dd></div>
               <div><dt>Delivered</dt><dd>{sim.stats.delivered}</dd></div>
               <div><dt>Failed</dt><dd>{sim.stats.failed}</dd></div>
             </dl>

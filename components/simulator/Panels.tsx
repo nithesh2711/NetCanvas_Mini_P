@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import DeviceIcon from "@/components/simulator/DeviceIcon";
 import { SPEEDS, type SimEvent, type SimStatus } from "@/components/simulator/useSimulation";
+import type { TransmissionMode } from "@/lib/simulator/engine";
 import { DEVICE_META, DEVICE_ORDER } from "@/lib/simulator/devices";
 import { validateName } from "@/lib/simulator/graph";
 import type { DeviceType, Selection, SimDevice, SimLink } from "@/lib/simulator/types";
@@ -217,6 +218,8 @@ export interface SimControlsProps {
   dstId: string;
   speed: number;
   reply: boolean;
+  transmissionMode: TransmissionMode;
+  relayEndDevices: boolean;
   showInfo: boolean;
   showLog: boolean;
   showTrail: boolean;
@@ -231,6 +234,8 @@ export interface SimControlsProps {
   onReset: () => void;
   onSpeed: (v: number) => void;
   onReply: (v: boolean) => void;
+  onTransmissionMode: (mode: TransmissionMode) => void;
+  onRelayEndDevices: (enabled: boolean) => void;
   onToggleInfo: () => void;
   onToggleLog: () => void;
   onToggleTrail: () => void;
@@ -256,8 +261,28 @@ export function SimulationControls(c: SimControlsProps) {
             {c.ends.filter((d) => d.id !== c.srcId).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
         </label>
+        <label className="sim-field">
+          <span>Transmission mode</span>
+          <select
+            value={c.transmissionMode}
+            onChange={(e) => c.onTransmissionMode(e.target.value === "fanout" ? "fanout" : "unicast")}
+            disabled={running || paused || c.hasPacket}
+          >
+            <option value="unicast">Single path (unicast)</option>
+            <option value="fanout">Send to all connected devices (multi-link)</option>
+          </select>
+        </label>
+        <label className="sim-check" title="Educational mode lets intermediate PCs, laptops and servers relay packets.">
+          <input
+            type="checkbox"
+            checked={c.relayEndDevices}
+            onChange={(e) => c.onRelayEndDevices(e.target.checked)}
+            disabled={running || paused || c.hasPacket}
+          />
+          <span>Allow end-device relay (educational)</span>
+        </label>
         <label className="sim-check">
-          <input type="checkbox" checked={c.reply} onChange={(e) => c.onReply(e.target.checked)} disabled={running || paused || c.hasPacket} />
+          <input type="checkbox" checked={c.reply} onChange={(e) => c.onReply(e.target.checked)} disabled={running || paused || c.hasPacket || c.transmissionMode === "fanout"} />
           <span>Server replies</span>
         </label>
       </div>
@@ -286,6 +311,11 @@ export function SimulationControls(c: SimControlsProps) {
         <label className="sim-check"><input type="checkbox" checked={c.showTrail} onChange={c.onToggleTrail} /><span>Packet trail</span></label>
       </div>
       {!enough && <p className="sim-muted">Add at least two end devices (PC, Laptop or Server) to send a packet.</p>}
+      {c.transmissionMode === "fanout" && (
+        <p className="sim-muted">
+          Fan-out sends independent copies across connected links and forwards them without loops. This demonstrates simplified broadcast behavior, not normal unicast.
+        </p>
+      )}
     </section>
   );
 }

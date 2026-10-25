@@ -111,6 +111,17 @@ function classifyConnected(sub: Net): TopologyResult {
       ]);
     }
 
+    const starCenters = internal.filter(
+      (d) => !isEnd(d.type) && (sub.adj.get(d.id) ?? []).filter((id) => isEnd(sub.byId.get(id)!.type)).length >= 2,
+    );
+    if (starCenters.length >= 2) {
+      return res(
+        "hybrid",
+        `Multiple star networks around ${names(starCenters)} are interconnected.`,
+        ["This combines star branches with links between their central switches or routers."],
+      );
+    }
+
     if (endLeaves.length >= 3)
       return res(
         "tree",

@@ -1,6 +1,4 @@
 // lib/simulator/routes.ts
-// Change TOPOLOGY_PATH if your Network Topology page lives at a different URL.
-// The simulator page file must live at the matching folder,
-// e.g. app/network-topology/interactive/page.tsx
-export const TOPOLOGY_PATH = "/network-topology";
-export const INTERACTIVE_PATH = `${TOPOLOGY_PATH}/interactive`;
+// The topology module and interactive simulator are separate route segments.
+export const TOPOLOGY_PATH = "/network-topologies";
+export const INTERACTIVE_PATH = "/network-topology/interactive";
