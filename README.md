@@ -93,25 +93,5 @@ The app provides navigation for IP Subnetting, Routing Algorithms, Packet Simula
 - **Project type:** Interactive educational web application
 - **Development status:** Ongoing
 
-## Getting Started
 
-Requires Node.js and npm.
-
-```bash
-npm ci
-npm run dev
-```
-
-Open the local URL printed by Next.js. To create and run a production build:
-
-```bash
-npm run build
-npm run start
-```
-
-Run the available checks with:
-
-```bash
-npm test
-npm run lint
 ```
