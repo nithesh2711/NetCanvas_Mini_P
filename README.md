@@ -1,32 +1,60 @@
-Netcanvas — Interactive Networking Lab
+# NetCanvas
 
-Netcanvas is an interactive, browser-based networking learning platform designed to help students understand computer networking concepts through visual simulations, hands-on experiments, and interactive quizzes.
+## Overview
 
-The platform aims to make networking concepts easier to learn by allowing students to explore network behavior, experiment with configurations, and test their understanding in a practical environment.
+I built NetCanvas as a browser-based networking learning app. The current implementation focuses on visual topology lessons and a hands-on network simulator.
 
-✨ Features
+## Features
 
-Packet Simulator — Visualize how data travels between devices across a network.
+- Browse learning areas for packet simulation, IP subnetting, routing algorithms, network topologies, the OSI model, and practice quizzes.
+- Explore interactive diagrams and comparisons for star, bus, ring, mesh, tree, and hybrid topologies.
+- Build a virtual network by placing devices and connecting links; run unicast or fan-out packet simulations and inspect the route and event log.
+- Use guided topology exercises and light/dark themes.
 
-IP Subnetting — Practice IP addressing, subnet masks, and subnet calculations.
+## Tech Stack
 
-Routing Algorithms — Explore routing methods and understand how packets find their destinations.
+- TypeScript, React 19, and Next.js 16
+- Tailwind CSS 4
+- ESLint 9 and Node.js built-in test runner
 
-Network Topologies — Learn and experiment with Star, Bus, Ring, and Mesh topologies.
+## What I Built
 
-OSI Model — Understand the OSI layers and the processes of encapsulation and decapsulation.
+- I implemented the topology lessons, diagrams, and topology comparison content.
+- I implemented the interactive network workspace, device and link editing, topology classification, packet-routing simulation, and guided exercises. The simulator is an educational model, not a production network emulator.
+- I built the shared navigation and light/dark theme controls.
 
-Practice Quizzes — Test your networking knowledge with interactive questions.
+<!-- TODO: Confirm which of these features and modules reflect your personal contributions. -->
 
-🛠️ Tech Stack
+## Challenges & Solutions
 
-Next.js — React framework for building the web application.
+<!-- TODO: Add a specific challenge you encountered and the solution you implemented. -->
 
-React — Component-based user interface.
+## Results
 
-TypeScript — Type-safe JavaScript development.
+- `npm test`: 18 simulator and topology tests passed.
+- I have not included a performance or user-impact metric because none was provided.
 
-Tailwind CSS — Utility-first styling.
+<!-- TODO: Add a measured impact metric or concrete outcome, if available. -->
 
-Git and GitHub — Version control and project collaboration.
-For deployment instructions, see the [Next.js Deployment Guide](https://nextjs.org/docs/app/building-your-application/deploying).
+## Getting Started
+
+Requires Node.js and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Next.js. To create and run a production build:
+
+```bash
+npm run build
+npm run start
+```
+
+Run the available checks with:
+
+```bash
+npm test
+npm run lint
+```
