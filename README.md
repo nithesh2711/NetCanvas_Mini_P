@@ -6,7 +6,7 @@ NetCanvas is a web-based learning platform for exploring computer networking thr
 
 ## Overview
 
-I built NetCanvas to make networking concepts easier to explore through visual demonstrations and interactive practice. The app combines topology lessons with a workspace where learners can create a virtual network and simulate packet delivery.
+We built NetCanvas to make networking concepts easier to explore through visual demonstrations and interactive practice. The app combines topology lessons with a workspace where learners can create a virtual network and simulate packet delivery.
 
 ![NetCanvas home page](./public/netcanvas-home.png)
 
