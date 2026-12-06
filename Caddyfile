@@ -1,3 +1,4 @@
 http://netcanvas.test {
     reverse_proxy 127.0.0.1:3000
 }
+//caddy run --config Caddyfile
