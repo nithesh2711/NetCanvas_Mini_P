@@ -23,13 +23,6 @@ export const modules: ModuleItem[] = [
     icon: "packet",
   },
   {
-    name: "IP Subnetting",
-    href: "/ip-subnetting",
-    description:
-      "Practice CIDR, subnet masks, host ranges, and VLSM with instant working-out.",
-    icon: "subnet",
-  },
-  {
     name: "Routing Algorithms",
     href: "/routing-algorithms",
     description:

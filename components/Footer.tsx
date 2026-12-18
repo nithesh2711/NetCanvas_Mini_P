@@ -62,14 +62,6 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/ip-subnetting"
-                    className="text-sm hover:text-[var(--nc-accent)] transition-colors"
-                  >
-                    IP Subnetting
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/osi-model"
                     className="text-sm hover:text-[var(--nc-accent)] transition-colors"
                   >
