@@ -39,7 +39,7 @@ const steps = [
     icon: "search" as const,
     title: "Choose a Lab",
     description:
-      "Select a networking concept you want to understand — from packet delivery to subnetting.",
+      "Select a networking concept you want to understand — from packet delivery to routing.",
   },
   {
     number: "2",
