@@ -89,11 +89,25 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS** (with optional local **Caddy** proxy support via `Caddyfile`).
-
 ---
 
 ## Project Links
 
 - **GitHub Repository:** [nithesh2711/NetCanvas_Mini_P](https://github.com/nithesh2711/NetCanvas_Mini_P)
 - **Live Application:** [netcanvas27.vercel.app](https://netcanvas27.vercel.app/)
+
+---
+
+## Technologies & Tools Used
+
+| Technology / Tool | Purpose |
+| --- | --- |
+| **Next.js 16** | Web application framework & routing |
+| **React 19** | Interactive user interface |
+| **TypeScript 5** | Type-safe application and simulation logic |
+| **Tailwind CSS 4** | Responsive styling and light/dark theming |
+| **Node.js Test Runner** | Automated unit tests |
+| **ESLint** | Code quality and linting |
+| **Caddy** | Local reverse-proxy configuration |
+| **Git & GitHub** | Version control and repository hosting |
+| **Vercel** | Production deployment |
