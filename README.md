@@ -94,7 +94,7 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Project Links
 
 - **GitHub Repository:** [nithesh2711/NetCanvas_Mini_P](https://github.com/nithesh2711/NetCanvas_Mini_P)
-- **Live Application:** [netcanvas27.vercel.app](https://netcanvas27.vercel.app/)
+- **Live Application:** [netcanvas27.vercel.app](https://netcanvas11.vercel.app/)
 
 ---
 
